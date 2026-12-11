@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- ## Simple dashboard built on real insurer-reported denial data. Open in any browser; no server needed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Are Health Insurance Claims Denied? A Simple Dashboard</title>
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t})();</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site" id="top">
+  <div class="wrap top">
+    <h1>Why Are Health Insurance Claims Denied?</h1>
+    <button type="button" class="theme" id="themeBtn">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.7.7 0 0 0-.9-.9A9.8 9.8 0 1 0 21.4 15.5a.7.7 0 0 0-.9-.9z"/></svg>
+      <span id="themeLabel">Light mode</span><span class="vh" id="themeHint"></span>
+    </button>
+  </div>
+  <nav class="toc" aria-label="On this page">
+    <div class="wrap"><ul id="nav">
+      <li><a href="#about">About This Dashboard</a></li>
+      <li><a href="#often">How Often?</a></li>
+      <li><a href="#why">Why?</a></li>
+      <li><a href="#differ">Do Plans Differ?</a></li>
+      <li><a href="#appeals">Do Appeals Work?</a></li>
+      <li><a href="#predict">Can We Predict It?</a></li>
+      <li><a href="#limits">Limits and Data</a></li>
+    </ul></div>
+  </nav>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About This Dashboard</h2>
+    <p class="finding">Health insurers deny roughly 1 in 5 of the claims sent to them. The purpose of this dashboard is to display the frequency, the possible reasons, and variation in claim denials.</p>
+    <div class="intro-grid">
+      <div><h3>What It Is</h3><p>A summary of claim denials, built from real totals that insurers reported to the U.S. government (the Centers for Medicare &amp; Medicaid Services, CMS). It covers plans sold on the ACA Marketplace, also called HealthCare.gov plans.</p></div>
+      <div><h3>Why It Exists</h3><p>Each denied claim means extra work and slower payment for the clinic or hospital that sent it. Billing and claims teams, the people who bill and collect, need to know how common denials are, what causes them, and whether appeals work. This project is part of a portfolio on denial analytics.</p></div>
+      <div><h3>What It Shows</h3>
+        <ol class="questions"><li><a href="#often">How often are claims denied?</a></li><li><a href="#why">What are the reasons?</a></li><li><a href="#differ">Do plans differ a lot?</a></li><li><a href="#appeals">How often do appeals win?</a></li><li><a href="#predict">Can plan details predict denials?</a></li></ol></div>
+      <div><h3>How to Read and Navigate It</h3><p>Each section opens with its main finding in one sentence, then one chart, then an optional data table. Percentages are the share of claims an insurer received. Everything is on one page and can be read top to bottom.</p></div>
+    </div>
+    <h3>Words Used Here</h3>
+    <dl class="terms">
+      <dt>Denied claim</dt><dd>A bill the insurer decided not to pay as submitted.</dd>
+      <dt>Insurer</dt><dd>The company, for example a health insurance company. One insurer sells many plans.</dd>
+      <dt>Plan</dt><dd>One insurance product, such as a "Silver" plan, with its own rules and price.</dd>
+      <dt>Appeal overturned</dt><dd>The customer or clinic challenged a denial and the insurer reversed it.</dd>
+    </dl>
+  </section>
+
+  <ul class="glance" id="glance" aria-label="Key numbers"></ul>
+
+  <section id="often" aria-labelledby="often-h">
+    <h2 id="often-h">1. How Often Are Claims Denied?</h2>
+    <figure>
+      <p class="finding" id="oftenFinding"></p>
+      <p class="how">Each point is one year. The vertical axis starts at zero. Counting rules changed a little in the last three years, so small differences between years should not be over-read.</p>
+      <svg class="chart" id="trendChart" role="img" aria-labelledby="trendT trendD"><title id="trendT">Share of claims denied by year</title><desc id="trendD"></desc></svg>
+    </figure>
+    <details><summary>Show the numbers as a table</summary><div><table id="trendTable"></table></div></details>
+  </section>
+
+  <section id="why" aria-labelledby="why-h">
+    <h2 id="why-h">2. Why Are Claims Denied?</h2>
+    <figure>
+      <p class="finding" id="whyFinding"></p>
+      <p class="how">Each bar is the share of denied claims with that reason. The bars add up to 100%.</p>
+      <ul class="bars" id="reasonBars" aria-label="Share of denied claims by reason"></ul>
+    </figure>
+    <details><summary>Show the numbers as a table</summary><div><table id="reasonTable"></table></div></details>
+  </section>
+
+  <section id="differ" aria-labelledby="differ-h">
+    <h2 id="differ-h">3. Do Plans Differ a Lot?</h2>
+    <figure>
+      <p class="finding" id="differFinding"></p>
+      <p class="how">Each column counts plans whose denial rate falls in a 5-point range. Only plans with at least 1,000 claims are included.</p>
+      <svg class="chart" id="spreadChart" role="img" aria-labelledby="spreadT spreadD"><title id="spreadT">Number of plans by denial rate</title><desc id="spreadD"></desc></svg>
+    </figure>
+    <details><summary>Show the numbers as a table</summary><div><table id="spreadTable"></table></div></details>
+  </section>
+
+  <section id="appeals" aria-labelledby="appeals-h">
+    <h2 id="appeals-h">4. Do Appeals Work?</h2>
+    <figure>
+      <p class="finding" id="appealsFinding"></p>
+      <p class="how">Each bar is the share of internal appeals (the insurer reviewing its own decision) that ended with the denial reversed.</p>
+      <ul class="bars" id="appealBars" aria-label="Share of internal appeals overturned by year"></ul>
+    </figure>
+    <details><summary>Show the numbers as a table</summary><div><table id="appealTable"></table></div></details>
+  </section>
+
+  <section id="predict" aria-labelledby="predict-h">
+    <h2 id="predict-h">5. Can Plan Details Predict Denial Rates?</h2>
+    <p class="finding" id="predictFinding"></p>
+    <h3>Machine Learning Models Used</h3>
+    <p>Three learning models were compared with simple guesses that involve no learning. All were scored on plans they had not been trained on.</p>
+    <dl class="terms" id="modelTerms"></dl>
+    <h3>Test A: Plan Details Only, for Insurers the Models Have Never Seen</h3>
+    <p class="how">The models see state, metal level, plan type, market, whether the insurer is new, and the year. Insurers are held out in 5 groups by insurer ID, so no insurer ID is in both training and testing. Holding out whole companies or brands instead gave the same conclusion.</p>
+    <div class="tablewrap"><table id="modelA"></table></div>
+    <h3>Test B: Forecasting 2023 and 2024 From the Insurer's Previous Year</h3>
+    <p class="how">Models learn from 2021 and 2022, then predict plans in 2023 and 2024. They also see the insurer's own denial rate from the year before.</p>
+    <div class="tablewrap"><table id="modelB"></table></div>
+    <p class="how"><strong>How to read the tables.</strong> "Typical miss" is the average gap between the predicted and the actual plan denial rate, in percentage points, weighted by claims (lower is better). The range is 95%, found by resampling whole insurers. R squared compares each model with guessing the overall average: 0 means no better, below 0 means worse, 1 means perfect. "Lowest miss" only marks the smallest number: when the ranges overlap, as they mostly do here, small differences may be noise.</p>
+    <p id="predictBody"></p>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">Limits, Cautions and Data</h2>
+    <p class="note"><strong>A high denial rate does not prove a plan is worse.</strong> CMS itself says denial counts are not a measure of insurer strength or plan quality.</p>
+    <ul class="limits" id="limitList"></ul>
+    <h3>Source</h3>
+    <p>CMS <a href="https://www.cms.gov/CCIIO/Resources/Data-Resources/marketplace-puf.html">Marketplace Public Use Files, Transparency in Coverage</a> (releases 2022 to 2026). Public data, reported by insurers and not audited here. Processing code: <code>src/health_claim_denials/real_tic.py</code>.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>For learning and research only. Not advice about any plan or claim.</p>
+</div></footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

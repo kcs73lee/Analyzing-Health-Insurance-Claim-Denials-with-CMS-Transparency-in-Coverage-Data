@@ -1,0 +1,29 @@
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Configs
+MEMORY_BANK.md
+pytest.ini
+
+# Raw CMS downloads and rebuilt tables (re-create with: python -m health_claim_denials.fetch_data, then the steps in the README)
+data/real_tic/
+data/*.parquet
+data/*.json
+data/*.pkl
+*.part
+
+# Secrets and local environments
+.env
+.env.*
+secrets/
+.venv/
+venv/
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
